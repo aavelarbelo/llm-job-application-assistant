@@ -48,7 +48,7 @@ flowchart TB
 | Screening agent | Claude in Chrome goes through a LinkedIn results page **read-only** and returns a ranked shortlist. | [`prompts/job-screening-prompt.md`](prompts/job-screening-prompt.md) |
 | Form-filling agent | Claude in Chrome fills application forms, but **stops** at login/password, at CV upload and before submit, then shows a summary for approval. | [`prompts/form-filling-agent-prompt.md`](prompts/form-filling-agent-prompt.md) |
 | Tracking | One sheet per application plus an index, and a reusable answers sheet for common form questions. | [`tracking/`](tracking/) (templates) |
-| n8n workflow | Daily automated screening of job-alert emails, in production since 19 Nov 2026 (see below). | [`n8n/`](n8n/) |
+| n8n workflow | Daily automated screening of job-alert emails. Ran 19–26 Nov 2026 on an n8n Cloud trial; paused since the trial ended (see below). | [`n8n/`](n8n/) |
 
 ## Design decisions
 
@@ -73,9 +73,11 @@ flowchart TB
 *Screenshot from an early test run (before the November changes); the current flow is in the
 diagram below and in [`n8n/README.md`](n8n/README.md).*
 
-**Status:** active since 19 Nov 2026 (n8n Cloud). It runs every day at 08:00. Postings that
-score 60 or more arrive in my inbox with a tailored CV and cover letter; everything is logged
-in Google Sheets. I review each one and submit applications myself.
+**Status:** paused since 27 Nov 2026. It ran every day at 08:00 on an n8n Cloud trial from
+19 to 26 Nov; when the trial ended, the workflows were paused. Postings scoring 60 or more
+arrived in my inbox with a tailored CV and cover letter, and I reviewed each one and applied
+myself. Results, what worked and what did not: [Production run](#production-run-1926-nov-2026).
+The exported workflow is in [`n8n/`](n8n/) and can be imported into a self-hosted n8n.
 
 ```mermaid
 flowchart TB
@@ -124,7 +126,7 @@ decide and apply myself; and failures that are visible instead of silent.
 
 These are small functional tests, not a benchmark.
 
-### First days in production (19–22 Nov 2026)
+### Production run (19–26 Nov 2026)
 
 Data from the Google Sheets log, the notification emails and the error alerts. Company names
 are left out on purpose.
@@ -132,35 +134,61 @@ are left out on purpose.
 | Day | What happened |
 |---|---|
 | 19 Nov | Go-live with 3 real postings (scores 55, 58, 38; see above). |
-| 20 Nov | No posting reached the log. |
-| 21 Nov | 2 postings evaluated. A Data Engineering Associate role asking for 3–6 years and Azure scored **28** and was logged as low fit. The second posting came back with no title, no company and score 0, and was also logged as low fit (bug 2 below). |
-| 22 Nov | 2 postings scored 60+ and arrived by email with a tailored CV and cover letter: a junior data analyst internship at a bank (**72**, gaps: financial sector, Lisbon) and a junior data governance role in the Porto area (**62**, gaps: governance tooling, "excellent" English). Then the run failed (bugs 1 and 3). |
+| 20, 23, 24 Nov | No output: no posting reached the log or my inbox. |
+| 21 Nov | 2 postings. A Data Engineering Associate role asking for 3–6 years and Azure scored **28** and was logged as low fit. The second came back blank with score 0 and was also logged as low fit (bug 2). |
+| 22 Nov | 2 roles scored 60+: a junior data analyst internship at a bank (**72**, in Lisbon) and a junior data governance role near Porto (**62**). Both arrived with a CV and letter; the internship arrived 3 times (bug 1). Logging failed (bug 3). |
+| 25 Nov | 3 roles scored 60+: a Junior Data Engineer role (**76–82**) and two graduate programmes, data analytics (**66–68**) and data science (**62**). 13 emails for 3 roles: the Junior Data Engineer role alone arrived 9 times, because it was posted under several LinkedIn job IDs (bug 1). Logging failed again (bug 3). |
+| 26 Nov | The run failed on the low-fit branch too (bug 3): postings were evaluated, none reached 60, none was logged. |
+| 27 Nov | The n8n Cloud trial ended and both workflows were paused. |
 
-**In numbers:** 7 distinct postings reached Claude in 4 days (9 API calls because of the
-duplicate), 2 of them (29%) scored 60+, ≈ US$0.04 per call. One application per posting is still
-my decision: the 72 is in Lisbon, which the workflow flagged in the summary instead of the letter.
+**In numbers** (what can be counted):
 
-**Bugs that only showed up with real data**
+- **At least 22 Claude evaluations** of **at least 10 distinct roles**. The 25 and 26 Nov runs
+  also evaluated postings below 60 that were never logged, so the real total is higher.
+- **5 distinct roles scored 60+** in 8 days and arrived with a tailored CV and cover letter,
+  in 15 emails because of duplicates.
+- **Cost:** ≈ US$1 for the counted evaluations (≈ US$0.04 each). Tokens were not logged, so
+  this is an estimate.
+- **Error alerts: 3 of 3** failures were emailed within seconds. None went unnoticed.
+- **Logging:** of the 5 runs with output, only 2 (19 and 21 Nov) were fully logged.
 
-1. **Duplicate inside one run.** The same internship appeared in 3 different alert emails and
-   was evaluated and emailed 3 times. The "already seen" check only compares against previous
-   runs, not items within the same run. Fix: deduplicate by LinkedIn job ID before the check.
-2. **Blank posting logged as low fit.** When the posting page returns nothing, Claude scores
+**What worked**
+
+- Reading the alerts, fetching each posting, scoring it and sending the email worked in every
+  run that had postings.
+- The score separated junior roles from senior ones: every role at 60+ was a junior or graduate
+  role, and both roles that required years of professional experience scored under 40.
+- The CVs and letters stayed within the verified profile: tools I have not used (GCP, dbt,
+  Informatica) appeared as gaps, the bootcamp only as "in progress", and a role in Lisbon was
+  flagged in the summary instead of becoming a promise in the letter.
+- The error workflow did its job: every failure was visible the same morning.
+
+**What did not work**
+
+1. **Duplicates.** One role reached me up to 9 times. LinkedIn repeats a role across alert
+   emails and also publishes it under several job IDs, while the "already seen" check only
+   compared links against previous runs. Fix: deduplicate within the run, by job ID and by
+   company + normalised title.
+2. **Blank postings logged as low fit.** When the posting page returns nothing, Claude scores
    an empty description 0, which looks like a real rejection. Fix: no title or no description →
    "ERROR – review manually", without calling Claude.
-3. **Permission error on the 60+ branch.** Logging the two 60+ postings failed with
-   `403 Forbidden` from Google Sheets. It was the first time that branch ran on real data (all
-   earlier real tests were below 60). The error workflow sent the alert within seconds, so
-   nothing was lost silently, but the two rows are missing from the log. Fix: reconnect the
-   Google Sheets credential on that node and test the branch with a real 60+ item.
+3. **Google Sheets permission error (`403 Forbidden`).** My first guess was the configuration of
+   the 60+ node, because that branch had never run on real data. The failure of the other branch
+   on 26 Nov showed that the credential itself stopped working after 21 Nov. Fix: reconnect the
+   credential and add a test that writes one row on each branch before the schedule is enabled.
+4. **Fixes documented but not applied.** The three bugs were written up on 23 Nov, but the trial
+   ended before I applied them, so they repeated on 25 and 26 Nov.
+5. **Platform dependency.** Running on a free trial meant the workflow stopped when the trial
+   did.
 
-Lesson: testing every branch with test data is not the same as running it on real data. The
-error alert paid for itself on day 4.
+Lessons: testing every branch with test data is not the same as running it on real data; a fix
+that is only documented is not a fix; and an alert on every failure is what made all of this
+measurable instead of silent.
 
 ## Limitations
 
-- **Small scale, personal use.** The n8n workflow went live on 19 Nov 2026; after 4 days it has
-  evaluated 7 distinct postings (see "First days in production").
+- **Small scale, personal use.** The n8n workflow ran for 8 days (19–26 Nov 2026) and evaluated
+  at least 10 distinct roles (see "Production run").
 - **Data source.** It reads public LinkedIn job pages without the official API. This may
   conflict with LinkedIn's terms; I use it only for personal, low-volume testing, and a
   production version would need an official source.
@@ -190,14 +218,16 @@ Real errors I ran into while using it, and the rule each one led to:
 
 ## Next steps (n8n)
 
-- Fix the 3 bugs found in the first days (duplicate within a run, blank postings, Sheets
-  permission on the 60+ branch)
-- Collect 2–4 weeks of production data (postings processed, share above 60, monthly cost,
-  applications sent) and report it here
+- Self-hosted n8n in Docker (free) and import the exported workflow
+- Fix the 3 bugs before enabling the schedule again (duplicates, blank postings, Sheets
+  credential), with a test row written on each branch
+- Log tokens and cost, location, role family and gap categories per posting, for a
+  Power BI dashboard of the funnel and the most frequent gaps
+- Then collect 2–4 weeks of data (postings processed, share above 60, cost, applications sent)
+  and report it here
 - Cheaper model for the first screening, Sonnet only for CVs and letters
 - Join nodes on `jobId` instead of item index
 - Handle closed postings
-- Move to self-hosted n8n (Docker) when the cloud trial ends
 
 ## Running the CV generator
 

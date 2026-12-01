@@ -1,6 +1,8 @@
 # n8n workflow: job-alert screening with Claude
 
-**Status:** active since 19 Nov 2026 (n8n Cloud), running daily at 08:00 (Portugal time).
+**Status:** paused since 27 Nov 2026. It ran daily at 08:00 (Portugal time) on an n8n Cloud trial
+from 19 to 26 Nov 2026 and was paused when the trial ended. Results and the bugs found in
+production: [main README](../README.md#production-run-1926-nov-2026).
 Applications are always submitted manually; the workflow screens, drafts, notifies and logs.
 
 File: [`workflow_candidaturas_SANITIZADO.json`](workflow_candidaturas_SANITIZADO.json)
@@ -88,11 +90,16 @@ These are small functional tests, not a benchmark. Not yet observed: a real post
 
 ## Next steps
 
-- [ ] 2–4 weeks of production data: postings processed, share above 60, monthly cost
+- [x] First production run: 19–26 Nov 2026 (results in the main README)
+- [ ] Self-hosted n8n (Docker), importing this file
+- [ ] Deduplicate within a run, by job ID and by company + normalised title
+- [ ] Blank posting → "ERROR – review manually", without calling Claude
+- [ ] Reconnect the Google Sheets credential; test one row on each branch
+- [ ] Log tokens, cost, location, role family and gap categories
+- [ ] Then 2–4 weeks of data: postings processed, share above 60, monthly cost
 - [ ] Cheaper model for the first screening, Sonnet only for CVs and letters
 - [ ] Join on `jobId`
 - [ ] Handle closed postings
-- [ ] Self-hosted n8n (Docker) when the cloud trial ends
 
 ## To import it
 
