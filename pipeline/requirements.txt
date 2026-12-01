@@ -1,0 +1,7 @@
+# Installed on top of the apache/airflow image (see Dockerfile). Pinned to the versions in the
+# Airflow 3.4.0 constraints file, so they don't conflict with Airflow's own dependencies.
+psycopg2-binary==2.9.13
+beautifulsoup4==4.15.0
+lxml==6.1.3
+PyYAML==6.0.3
+jsonschema==4.26.0

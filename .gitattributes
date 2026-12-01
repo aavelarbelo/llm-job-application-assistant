@@ -1,0 +1,9 @@
+# Shell and SQL files run inside Linux containers: keep LF line endings on every OS
+# (a CRLF checkout on Windows would break the PostgreSQL init script).
+*.sh   text eol=lf
+*.sql  text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.py   text eol=lf
+*.eml  text eol=lf
+*.html text eol=lf

@@ -1,0 +1,4 @@
+# Tests and lint, without Airflow (the tests don't import it).
+-r requirements.txt
+pytest==9.1.1
+ruff==0.17.6
