@@ -1,0 +1,51 @@
+From: LinkedIn Job Alerts <jobalerts-noreply@example.invalid>
+To: me@example.invalid
+Subject: Junior Data Engineer: Northwind Analytics and more
+Date: Tue, 01 Dec 2026 07:10:00 +0000
+Message-ID: <sample-alert-a@example.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============3114207888789241167=="
+
+--===============3114207888789241167==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Your job alert
+
+View job: https://www.linkedin.com/comm/jobs/view/4000000001/
+View job: https://www.linkedin.com/comm/jobs/view/4000000002/
+View job: https://www.linkedin.com/comm/jobs/view/4000000003/
+View job: https://www.linkedin.com/comm/jobs/view/4000000004/
+
+--===============3114207888789241167==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><table><tr><td><a href=3D"https://www.linkedin.com/comm/jobs/view=
+/4000000001/?trackingId=3DSAMPLE&refId=3DSAMPLE"><img src=3D"https://example.=
+invalid/logo.png" alt=3D"" width=3D"48"></a></td><td><a href=3D"https://www.l=
+inkedin.com/comm/jobs/view/4000000001/?trackingId=3DSAMPLE&refId=3DSAMPLE" st=
+yle=3D"font-weight:600">Junior Data Engineer</a><p>Northwind Analytics =C2=B7=
+ Porto, Portugal (Hybrid)</p><p>Actively recruiting</p></td></tr><tr><td><a h=
+ref=3D"https://www.linkedin.com/comm/jobs/view/4000000002/?trackingId=3DSAMPL=
+E&refId=3DSAMPLE"><img src=3D"https://example.invalid/logo.png" alt=3D"" widt=
+h=3D"48"></a></td><td><a href=3D"https://www.linkedin.com/comm/jobs/view/4000=
+000002/?trackingId=3DSAMPLE&refId=3DSAMPLE" style=3D"font-weight:600">Senior =
+Data Engineer</a><p>Contoso Energy =C2=B7 Porto, Portugal (On-site)</p><p>Act=
+ively recruiting</p></td></tr><tr><td><a href=3D"https://www.linkedin.com/com=
+m/jobs/view/4000000003/?trackingId=3DSAMPLE&refId=3DSAMPLE"><img src=3D"https=
+://example.invalid/logo.png" alt=3D"" width=3D"48"></a></td><td><a href=3D"ht=
+tps://www.linkedin.com/comm/jobs/view/4000000003/?trackingId=3DSAMPLE&refId=
+=3DSAMPLE" style=3D"font-weight:600">Data Analyst Intern</a><p>Fabrikam Bank =
+=C2=B7 Lisbon, Portugal (On-site)</p><p>Actively recruiting</p></td></tr><tr>=
+<td><a href=3D"https://www.linkedin.com/comm/jobs/view/4000000004/?trackingId=
+=3DSAMPLE&refId=3DSAMPLE"><img src=3D"https://example.invalid/logo.png" alt=
+=3D"" width=3D"48"></a></td><td><a href=3D"https://www.linkedin.com/comm/jobs=
+/view/4000000004/?trackingId=3DSAMPLE&refId=3DSAMPLE" style=3D"font-weight:60=
+0">Junior BI Developer</a><p>Tailspin Retail =C2=B7 Maia, Porto, Portugal</p>=
+<p>Actively recruiting</p></td></tr></table><p>You are receiving job alert em=
+ails. (SAMPLE DATA)</p></body></html>
+
+--===============3114207888789241167==--

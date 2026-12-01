@@ -1,0 +1,62 @@
+From: LinkedIn Job Alerts <jobalerts-noreply@example.invalid>
+To: me@example.invalid
+Subject: Data Analyst: new jobs in Porto
+Date: Tue, 01 Dec 2026 07:40:00 +0000
+Message-ID: <sample-alert-b@example.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============2064459689544332188=="
+
+--===============2064459689544332188==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Your job alert
+
+View job: https://www.linkedin.com/comm/jobs/view/4000000001/
+View job: https://www.linkedin.com/comm/jobs/view/4000000005/
+View job: https://www.linkedin.com/comm/jobs/view/4000000006/
+View job: https://www.linkedin.com/comm/jobs/view/4000000007/
+View job: https://www.linkedin.com/comm/jobs/view/4000000008/
+View job: https://www.linkedin.com/comm/jobs/view/4000000009/
+
+--===============2064459689544332188==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><table><tr><td><a href=3D"https://www.linkedin.com/comm/jobs/view=
+/4000000001/?trackingId=3DSAMPLE&refId=3DSAMPLE"><img src=3D"https://example.=
+invalid/logo.png" alt=3D"" width=3D"48"></a></td><td><a href=3D"https://www.l=
+inkedin.com/comm/jobs/view/4000000001/?trackingId=3DSAMPLE&refId=3DSAMPLE" st=
+yle=3D"font-weight:600">Junior Data Engineer</a><p>Northwind Analytics =C2=B7=
+ Porto, Portugal (Hybrid)</p><p>Actively recruiting</p></td></tr><tr><td><a h=
+ref=3D"https://www.linkedin.com/comm/jobs/view/4000000005/?trackingId=3DSAMPL=
+E&refId=3DSAMPLE"><img src=3D"https://example.invalid/logo.png" alt=3D"" widt=
+h=3D"48"></a></td><td><a href=3D"https://www.linkedin.com/comm/jobs/view/4000=
+000005/?trackingId=3DSAMPLE&refId=3DSAMPLE" style=3D"font-weight:600">Junior =
+Data Engineer (m/f/d)</a><p>Northwind Analytics, Lda. =C2=B7 Porto, Portugal =
+(Hybrid)</p><p>Actively recruiting</p></td></tr><tr><td><a href=3D"https://ww=
+w.linkedin.com/comm/jobs/view/4000000006/?trackingId=3DSAMPLE&refId=3DSAMPLE"=
+><img src=3D"https://example.invalid/logo.png" alt=3D"" width=3D"48"></a></td=
+><td><a href=3D"https://www.linkedin.com/comm/jobs/view/4000000006/?trackingI=
+d=3DSAMPLE&refId=3DSAMPLE" style=3D"font-weight:600">Data Engineer</a><p>Wood=
+grove Consulting =C2=B7 Porto, Portugal (Remote)</p><p>Actively recruiting</p=
+></td></tr><tr><td><a href=3D"https://www.linkedin.com/comm/jobs/view/4000000=
+007/?trackingId=3DSAMPLE&refId=3DSAMPLE"><img src=3D"https://example.invalid/=
+logo.png" alt=3D"" width=3D"48"></a></td><td><a href=3D"https://www.linkedin.=
+com/comm/jobs/view/4000000007/?trackingId=3DSAMPLE&refId=3DSAMPLE" style=3D"f=
+ont-weight:600">Graduate Programme =E2=80=93 Data Analytics</a><p>Adventure W=
+orks =C2=B7 Porto, Portugal</p><p>Actively recruiting</p></td></tr><tr><td><a=
+ href=3D"https://www.linkedin.com/comm/jobs/view/4000000008/?trackingId=3DSAM=
+PLE&refId=3DSAMPLE"><img src=3D"https://example.invalid/logo.png" alt=3D"" wi=
+dth=3D"48"></a></td><td><a href=3D"https://www.linkedin.com/comm/jobs/view/40=
+00000008/?trackingId=3DSAMPLE&refId=3DSAMPLE" style=3D"font-weight:600">Data =
+Governance Analyst</a><p>Litware Data =C2=B7 Vila Nova de Gaia, Portugal</p><=
+p>Actively recruiting</p></td></tr><tr><td><a href=3D"https://www.linkedin.co=
+m/comm/jobs/view/4000000009/?trackingId=3DSAMPLE&refId=3DSAMPLE"><img src=3D"=
+https://example.invalid/logo.png" alt=3D"" width=3D"48"></a></td><td><p>New j=
+ob</p></td></tr></table><p>You are receiving job alert emails. (SAMPLE DATA)<=
+/p></body></html>
+
+--===============2064459689544332188==--
