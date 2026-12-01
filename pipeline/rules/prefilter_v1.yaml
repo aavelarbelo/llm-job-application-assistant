@@ -1,0 +1,25 @@
+# Pre-filter rules, version 1: an exact port of the v1 n8n node "Filtro gratuito".
+# Free (no LLM call). A job that matches any rule is DISCARDED with the reason recorded.
+# Patterns are Python regular expressions, case-insensitive.
+#
+# Kept for reference and for re-running old data with the old rules (PREFILTER_RULES_PATH).
+# Do not edit a published version: copy it to a new file with a new version number.
+version: "1"
+
+rules:
+  # Applied to LinkedIn's "Seniority level" criterion.
+  - name: level
+    field: seniority_level
+    pattern: 'mid-senior|pleno|s[eê]nior|director|diretor|executive|executivo'
+
+  # Applied to the job title.
+  - name: title
+    field: title
+    pattern: '\b(senior|s[eéê]nior|sr\.?|lead|principal|manager|gestor|head|staff|architect|arquiteto)\b'
+
+  # Applied to the description. "3+ years", "at least 3 years", "mínimo de 5 anos"...
+  - name: years
+    field: description
+    pattern: '\b([3-9]|1\d)\s*\+\s*(years|anos)|(at least|minimum( of)?|m[ií]nimo( de)?|pelo menos|mais de)\s*([3-9]|1\d)\s*(years|anos)'
+
+discard_closed_postings: false

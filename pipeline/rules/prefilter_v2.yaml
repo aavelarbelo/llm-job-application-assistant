@@ -1,0 +1,22 @@
+# Pre-filter rules, version 2 (default).
+# Same regex rules as version 1, plus: postings marked "No longer accepting applications"
+# are discarded before scoring ("Handle closed postings" was a v1 next step).
+#
+# Difference in input, not in rules: v1 ran the "years" rule on the whole page text (menus and
+# "similar jobs" included); v2 runs it on the job description only.
+version: "2"
+
+rules:
+  - name: level
+    field: seniority_level
+    pattern: 'mid-senior|pleno|s[eê]nior|director|diretor|executive|executivo'
+
+  - name: title
+    field: title
+    pattern: '\b(senior|s[eéê]nior|sr\.?|lead|principal|manager|gestor|head|staff|architect|arquiteto)\b'
+
+  - name: years
+    field: description
+    pattern: '\b([3-9]|1\d)\s*\+\s*(years|anos)|(at least|minimum( of)?|m[ií]nimo( de)?|pelo menos|mais de)\s*([3-9]|1\d)\s*(years|anos)'
+
+discard_closed_postings: true
