@@ -31,7 +31,7 @@ flowchart TB
     end
     subgraph S2[" 2 · Drafting and approval (good fit only) "]
         direction LR
-        CV[CV generator<br/>DOCX → PDF<br/>1-page check] --> AG[Browser agent<br/>pre-fills the form]
+        CV[CV generator<br/>DOCX → PDF<br/>1-page check] --> AG[Browser assistant<br/>pre-fills the form]
         AG --> HU{Human review}
         HU -- approve --> SUB[Manual submission] --> L2[(Log: submitted)]
         HU -- reject --> L3[(Log: rejected)]
@@ -45,10 +45,10 @@ flowchart TB
 | Project instructions | A fixed flow: read the posting → score fit (0–10 in the Claude project, 0–100 in the n8n workflow) with hard discard rules (years of experience, required stack, language, location) → ATS-friendly 1-page CV → recruiter message → likely interview questions. | [`prompts/`](prompts/) |
 | Rules to limit invented facts | Only master-profile facts. Pre-validated sentences per project. Automatic 1-page check. File metadata. | [`prompts/`](prompts/), [`src/`](src/) |
 | CV generator | Builds the CV from 3 base variants (Data Engineer / Analyst / Scientist) with `python-docx`, converts it to PDF with LibreOffice and checks the page count with `pypdf`. Rejects any fact not marked as verified in the master profile (CV generator only; drafts from the Claude project are not checked in code). | [`src/`](src/) |
-| Screening agent | Claude in Chrome goes through a LinkedIn results page **read-only** and returns a ranked shortlist. | [`prompts/job-screening-prompt.md`](prompts/job-screening-prompt.md) |
-| Form-filling agent | Claude in Chrome fills application forms, but **stops** at login/password, at CV upload and before submit, then shows a summary for approval. | [`prompts/form-filling-agent-prompt.md`](prompts/form-filling-agent-prompt.md) |
+| Screening prompt (Claude in Chrome) | Claude in Chrome goes through a LinkedIn results page **read-only** and returns a ranked shortlist. | [`prompts/job-screening-prompt.md`](prompts/job-screening-prompt.md) |
+| Form-filling prompt (Claude in Chrome) | Claude in Chrome fills application forms, but **stops** at login/password, at CV upload and before submit, then shows a summary for approval. | [`prompts/form-filling-agent-prompt.md`](prompts/form-filling-agent-prompt.md) |
 | Tracking | One sheet per application plus an index, and a reusable answers sheet for common form questions. | [`tracking/`](tracking/) (templates) |
-| n8n workflow | Daily automated screening of job-alert emails. Ran 19–26 Nov 2026 on an n8n Cloud trial; paused since the trial ended (see below). | [`n8n/`](n8n/) |
+| n8n workflow | Daily automated screening of job-alert emails. Ran daily for 8 days on real job alerts (19–26 Nov 2026) on an n8n Cloud trial; paused since the trial ended (see below). | [`n8n/`](n8n/) |
 
 ## Design decisions
 
@@ -62,7 +62,7 @@ flowchart TB
   PDF is longer than one page.
 - **Human-in-the-loop by default.** The system drafts and pre-fills. By design, it stops before
   logging in, uploading or submitting. This is enforced by prompt instructions, not by code.
-- **Explicit guardrails for agents.** The browser agents have hard stop points and a list of
+- **Explicit guardrails for browser automation.** The Claude in Chrome prompts have hard stop points and a list of
   forbidden actions instead of "be careful" instructions.
 - **Cheap before expensive** (n8n). Rule-based filtering runs before any LLM call.
 
@@ -73,10 +73,10 @@ flowchart TB
 *Screenshot from an early test run (before the November changes); the current flow is in the
 diagram below and in [`n8n/README.md`](n8n/README.md).*
 
-**Status:** paused since 27 Nov 2026. It ran every day at 08:00 on an n8n Cloud trial from
-19 to 26 Nov; when the trial ended, the workflows were paused. Postings scoring 60 or more
+**Status:** ran daily for 8 days on real job alerts (19–26 Nov 2026, every day at 08:00, on an
+n8n Cloud trial); paused since 27 Nov 2026, when the trial ended. Postings scoring 60 or more
 arrived in my inbox with a tailored CV and cover letter, and I reviewed each one and applied
-myself. Results, what worked and what did not: [Production run](#production-run-1926-nov-2026).
+myself. Results, what worked and what did not: [8-day daily run](#8-day-daily-run-1926-nov-2026).
 The exported workflow is in [`n8n/`](n8n/) and can be imported into a self-hosted n8n.
 
 ```mermaid
@@ -126,7 +126,7 @@ decide and apply myself; and failures that are visible instead of silent.
 
 These are small functional tests, not a benchmark.
 
-### Production run (19–26 Nov 2026)
+### 8-day daily run (19–26 Nov 2026)
 
 Data from the Google Sheets log, the notification emails and the error alerts. Company names
 are left out on purpose.
@@ -187,8 +187,8 @@ measurable instead of silent.
 
 ## Limitations
 
-- **Small scale, personal use.** The n8n workflow ran for 8 days (19–26 Nov 2026) and evaluated
-  at least 10 distinct roles (see "Production run").
+- **Small scale, personal use.** The n8n workflow ran daily for 8 days on real job alerts (19–26 Nov 2026) and evaluated
+  at least 10 distinct roles (see "8-day daily run").
 - **Data source.** It reads public LinkedIn job pages without the official API. This may
   conflict with LinkedIn's terms; I use it only for personal, low-volume testing, and a
   production version would need an official source.
@@ -198,7 +198,7 @@ measurable instead of silent.
 - **Alerts arrive in batches.** LinkedIn sends several unrelated postings per email; the
   pre-filter and the 60-point threshold absorb the noise, but not all of it.
 - **The fit score is an LLM judgment**, not a calibrated metric.
-- **Agent guardrails are prompt-based.** The browser agents' stop points can't be enforced in
+- **Browser guardrails are prompt-based.** The Claude in Chrome stop points can't be enforced in
   code, which is why a human approves every step and submits manually.
 - **No automated evaluation suite** for output quality yet.
 
@@ -209,7 +209,7 @@ measurable instead of silent.
 - Some rules belong in code, not prompts: page count and fact whitelisting are checked
   deterministically.
 - A cheap deterministic filter in front of an LLM cuts both cost and noise.
-- Designing an agent's stop points up front is easier than trying to make it "careful" in general.
+- Designing a browser assistant's stop points up front is easier than trying to make it "careful" in general.
 - Many real application forms break LLM-generated text (character limits, numeric-only fields,
   special characters), so outputs must be adapted to the target system, not just generated.
 
